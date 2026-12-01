@@ -1,8 +1,8 @@
 # Shorts Motion Engine
 
-An independent, offline-first cinematic typography editor for vertical Shorts. No maps, no audio, no AI, no build step, no runtime dependencies. Dark near-black visuals, red accents, and system-font Roman Urdu/English, Hindi, Urdu and Arabic text. Fresh projects, placeholders and all four template examples default to Latin-script Roman Urdu.
+An independent, offline-first cinematic typography editor for vertical Shorts. No maps, no AI, no build step, no runtime dependencies. Dark near-black visuals, red accents, and system-font Roman Urdu/English, Hindi, Urdu and Arabic text. Fresh projects, placeholders and all four template examples default to Latin-script Roman Urdu.
 
-**Version:** v0.1.0
+**Version:** v0.2.0
 
 **Live app:** https://shkshair-create.github.io/shorts-motion-engine/
 
@@ -31,10 +31,20 @@ Open index.html directly, or serve this repository as static files. The entire a
 
 System fonts only: glyph coverage and exact typography vary by operating system. Arabic/Urdu lines are shaped as complete strings rather than reversed character arrays. Select RTL explicitly for mixed passages when needed. There are no external assets, analytics, paid services, uploads or accounts in the app.
 
-## v0.1.0 verification
+## v0.2.0 — local audio and narration
 
-Browser checks on December 1, 2026: paste/split; text and duration edits; RTL selection; reordering; add/delete; advancing preview; JSON save/load through the actual file handler; and no external resource requests on live load. Downloaded 1080×1920 H.264 MP4s were inspected end to end, including Roman Urdu after the language update and rechecked Hindi/Urdu-script scenes. The earlier Arabic smoke sample was also readable and connected. Animation was visible with no observed blank frames or clipping.
+Import local MP3/WAV narration and optional looping music. The SVG waveform shows narration energy; drag numbered boundaries (or arrow keys) to move adjacent scene boundaries by frame-accurate increments. The last-scene fit action aligns to narration end, within the 1–60 second scene limits. Narration starts at zero. Music automatically ducks smoothly when narration energy is present and recovers in gaps; volumes and duck depth are adjustable. This is energy detection, not speech recognition.
 
-The 390 px live viewport passed with no horizontal overflow, working edit/reorder/add/delete and preview controls, and 44×44 px minimum buttons. Latin defaults for all four templates, script auto-detection, language/direction JSON roundtrip, cancellation and a downloaded playable 720×1280 WebM fallback were checked. The 720×1280 H.264 route was also exercised. The browser canvas screenshot limitation was worked around by inspecting exported video, not by claiming a black screenshot proves a failure.
+Audio files stay in memory. Project JSON stores file descriptors and volume/duck settings, **not audio bytes**. Re-import files after loading JSON or reloading the page. Export refuses unresolved audio references rather than silently dropping them. Remove a reference to export without that track. Imports are limited to 100 MB / 10 minutes per track, and audio exports to 10 minutes.
 
-Owner-device checks still matter: installed fonts, hardware/browser codec availability, long projects and mobile export performance. No AAC, audible TTS, AI-provider or screen-reader audits were attempted. Those features are outside this slice; all exports are silent.
+Auto export includes AAC audio in H.264 MP4 when the browser supports AAC encoding. If AAC is unavailable with attached audio, Auto chooses audio-preserving Opus WebM. Explicit WebM compatibility mode is also available. It records in real time: keep the tab visible. No-audio MP4 works independently of AAC support.
+
+### Verification — December 1, 2026
+
+Live editor tests passed: JSON file-handler roundtrip, audio-reference restoration and missing-file guard, add/delete/reorder, script auto-detection, all 16 original template/language combinations, keyboard boundaries, actual pointer dragging, last-scene fit, and invalid-volume rejection. A 390 px iframe had no horizontal overflow, no buttons below 44×44 px, and no external resource requests.
+
+A generated 3-second narration WAV with a 1-second gap and a music WAV decoded correctly. Waveform data had 200 active and 100 silent 10 ms windows. With voice muted, music RMS recovered from 0.01085 during narration to 0.04100 in the gap.
+
+Downloaded 1080×1920 H.264 MP4 and audio-preserving VP9/Opus WebM were inspected visually end to end: readable two-scene Roman Urdu text, no observed blank frames. MP4 track duration was exactly 3 seconds. WebM contained a 1080×1920 video track plus a two-channel Opus audio track, with final packet timestamps near 3 seconds (real-time recorder timing is browser-dependent). The 720×1280 MP4 route was also exercised.
+
+This test browser reports AAC encoding unavailable, so actual AAC-in-MP4 encoding remains a supported-device check. **No audible checks were attempted**: audibility, mix quality, installed fonts, long-project performance, and hardware/browser differences must be checked on the publishing device.
